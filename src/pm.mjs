@@ -15,7 +15,7 @@ const LOCKFILES = [
  * @param {string} [override='auto']
  * @returns {'npm' | 'pnpm' | 'yarn' | 'bun'}
  */
-export function detectPackageManager(projectDir, override = 'auto') {
+export function detectPackageManager(projectDir, override = 'auto', execPath = process.env.npm_execpath) {
   if (override && override !== 'auto') {
     return override;
   }
@@ -24,6 +24,13 @@ export function detectPackageManager(projectDir, override = 'auto') {
     if (existsSync(join(projectDir, file))) {
       return pm;
     }
+  }
+
+  if (execPath) {
+    const lower = execPath.toLowerCase();
+    if (lower.includes('pnpm')) return 'pnpm';
+    if (lower.includes('yarn')) return 'yarn';
+    if (lower.includes('bun')) return 'bun';
   }
 
   return 'npm';

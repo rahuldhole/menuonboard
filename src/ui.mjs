@@ -71,7 +71,17 @@ function drawBox(config, selectedIndex) {
     Math.max(10, ...config.items.map((item) => item.name.length))
   );
 
-  config.items.forEach((item, idx) => {
+  const rows = process.stdout.rows || 24;
+  const chromeLines = config.subtitle ? 7 : 6;
+  const maxVisible = Math.max(5, rows - chromeLines);
+  let startIdx = 0;
+  if (config.items.length > maxVisible) {
+    startIdx = Math.max(0, Math.min(selectedIndex - Math.floor(maxVisible / 2), config.items.length - maxVisible));
+  }
+  const endIdx = Math.min(config.items.length, startIdx + maxVisible);
+
+  for (let idx = startIdx; idx < endIdx; idx++) {
+    const item = config.items[idx];
     const isActive = idx === selectedIndex;
     const pointer = isActive ? `${ANSI.fgCyan}❯${ANSI.reset}` : ' ';
     const hotkey = item.key ? `${ANSI.fgYellow}${item.key}${ANSI.reset}` : ' ';
@@ -85,7 +95,7 @@ function drawBox(config, selectedIndex) {
     const padded = padRight(rowContent, innerWidth);
     const styled = isActive ? `${ANSI.bgActive}${padded}${ANSI.reset}` : padded;
     lines.push(`${ANSI.fgCyan}│${ANSI.reset} ${styled} ${ANSI.fgCyan}│${ANSI.reset}`);
-  });
+  }
 
   lines.push(`${ANSI.fgCyan}├${'─'.repeat(cols - 2)}┤${ANSI.reset}`);
   const footer = `${ANSI.dim}↑/↓ or j/k: Move • Enter/Key: Run • q/Esc/0: Exit${ANSI.reset}`;
