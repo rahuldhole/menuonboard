@@ -1,8 +1,19 @@
 {
   "name": "menuonboard",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Zero-dependency Node.js CLI/TUI that turns any project's package.json scripts into an interactive terminal control center",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahuldhole/menuonboard.git"
+  },
+  "homepage": "https://github.com/rahuldhole/menuonboard#readme",
+  "bugs": {
+    "url": "https://github.com/rahuldhole/menuonboard/issues"
+  },
   "bin": {
     "menuonboard": "./bin/cli.mjs",
     "menu": "./bin/cli.mjs",
